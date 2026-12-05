@@ -1,11 +1,11 @@
 pub fn find_largest_in_slice(slice: &[i32]) -> Option<i32> {
-    // Your code here...
-    if slice.len() == 0 {
+    // if slice.len() == 0 {
+    if slice.is_empty() {
         None
     } else {
-        let mut largest:i32 = slice[0];
-        for i in slice.iter(){
-            if *i > largest{
+        let mut largest: i32 = slice[0];
+        for i in slice.iter() {
+            if *i > largest {
                 largest = *i;
             } else if largest >= *i {
                 continue;
@@ -13,7 +13,6 @@ pub fn find_largest_in_slice(slice: &[i32]) -> Option<i32> {
         }
         Some(largest)
     }
-
 }
 
 // Example Usage

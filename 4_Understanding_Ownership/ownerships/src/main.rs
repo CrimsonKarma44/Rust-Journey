@@ -3,7 +3,7 @@ fn main() {
     println!("{s}"); // This will print `hello, world!`
     s.push_str(", world!"); // push_str() appends a literal to a String
     println!("{s}"); // This will print `hello, world!`
-    
+
     let s1 = s.clone();
     println!("{s1}"); // This will print `hello, world!`
     println!("{s}"); // This will print `hello, world!`
@@ -12,7 +12,7 @@ fn main() {
     test();
 }
 
-fn mutable_reference(){
+fn mutable_reference() {
     println!("Mutable reference");
     let mut s = String::from("Love");
     let s1 = &mut s;
@@ -21,20 +21,20 @@ fn mutable_reference(){
     println!("{s2}");
 }
 
-fn slice_reference(value: &str)->  &str{
+fn slice_reference(value: &str) -> &str {
     println!("Slice reference");
     println!("{}", value);
     let bytes = value.as_bytes();
 
-    for (i, &item) in bytes.iter().enumerate(){
-        if item == b' '{
+    for (i, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
             return &value[..i];
         }
-    }   
-   &value[..]
+    }
+    &value[..]
 }
 
-fn test(){
+fn test() {
     println!("Test");
     let my_string = String::from("hello world");
     // `slice_reference` works on slices of `String`s, whether partial or whole
@@ -57,3 +57,4 @@ fn test(){
     let word = slice_reference(my_string_literal);
     println!("{}", word);
 }
+
